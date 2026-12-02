@@ -1,8 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import { ARTIST, COLLABORATIONS, RELEASES, ytEmbed, ytThumb } from './data/sreya';
+import { ARTIST, COLLABORATIONS, GALLERY, RELEASES, STUDIO, ytEmbed, ytThumb } from './data/sreya';
 import './styles/site.css';
 
 function PlatformIcon({ id }) {
+  if (id === 'facebook') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z" />
+      </svg>
+    );
+  }
+  if (id === 'instagram') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    );
+  }
   if (id === 'youtube' || id === 'ytmusic') {
     return (
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -30,9 +46,11 @@ export default function App() {
   const [releases, setReleases] = useState(RELEASES);
   const [activeTrack, setActiveTrack] = useState(RELEASES[0]);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showAllVideos, setShowAllVideos] = useState(false);
+  const [lightbox, setLightbox] = useState(null);
   const stageRef = useRef(null);
 
-  // Progressive enhancement: when deployed on Cloudflare Pages, /api/videos merges any newer YouTube RSS drops automatically.
+  // Merge newly published YouTube RSS drops from /api/videos when deployed on Cloudflare.
   useEffect(() => {
     let cancelled = false;
     fetch('/api/videos')
@@ -75,6 +93,27 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') {
+        setLightbox((prev) => ({
+          ...prev,
+          index: (prev.index + 1) % prev.items.length,
+        }));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightbox((prev) => ({
+          ...prev,
+          index: (prev.index - 1 + prev.items.length) % prev.items.length,
+        }));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
   const selectTrack = (track) => {
     setActiveTrack(track);
     setIsPlaying(true);
@@ -82,6 +121,7 @@ export default function App() {
   };
 
   const allSocials = [...ARTIST.platforms, ...(ARTIST.extraSocials || [])];
+  const visibleVideos = showAllVideos ? releases : releases.slice(0, 6);
 
   return (
     <div className="site-root">
@@ -97,8 +137,9 @@ export default function App() {
 
           <nav className="site-nav" aria-label="Primary navigation">
             <a href="#about">About</a>
-            <a href="#stage">Featured Video</a>
-            <a href="#releases">Releases</a>
+            <a href="#videos">YouTube Videos</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#studio">Audio Lounge</a>
             <a href="#collaborations">Collaborations</a>
           </nav>
 
@@ -127,7 +168,7 @@ export default function App() {
         {/* Artist Write-up & Socials Hero */}
         <section id="about" className="site-hero">
           <div className="site-portrait-frame">
-            <img src={ARTIST.avatar} alt={ARTIST.name} />
+            <img src={ARTIST.featurePhoto} alt={ARTIST.name} />
             <div className="site-portrait-tag">
               <span>{ARTIST.handle}</span>
               <span style={{ color: '#d4a853' }}>Since 2017</span>
@@ -176,14 +217,25 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            {ARTIST.contact && (
+              <div className="site-contact-strip">
+                <span>
+                  <strong style={{ color: '#f4efe6' }}>Bookings &amp; Classes:</strong>{' '}
+                  {ARTIST.contact.services}
+                </span>
+                <a href={`mailto:${ARTIST.contact.email}`}>{ARTIST.contact.email}</a>
+                <a href={`tel:${ARTIST.contact.phone.replace(/\s+/g, '')}`}>{ARTIST.contact.phoneDisplay}</a>
+              </div>
+            )}
           </div>
         </section>
 
-        {/* Main Video Screening Stage */}
-        <section id="stage" ref={stageRef} className="site-stage-section">
+        {/* Section 1: YouTube Videos */}
+        <section id="videos" ref={stageRef} className="site-stage-section">
           <div className="site-stage-eyebrow">
             <span>
-              {activeTrack.id === releases[0]?.id ? 'Latest YouTube Release' : 'Featured Screening'} ·{' '}
+              {activeTrack.id === releases[0]?.id ? 'Latest YouTube Release' : 'Now Playing'} ·{' '}
               {activeTrack.category}
             </span>
             <span>
@@ -253,17 +305,27 @@ export default function App() {
           </div>
         </section>
 
-        {/* Official Channel Releases Reel */}
-        <section id="releases" className="site-section">
+        <section className="site-section" style={{ marginTop: 18 }}>
           <div className="site-section-head">
-            <h2 className="site-section-title">Recent Official Releases</h2>
-            <span className="site-section-hint">
-              Auto-updated from {ARTIST.handle} · Click any release to watch above
-            </span>
+            <div>
+              <h2 className="site-section-title">Latest YouTube Videos</h2>
+              <span className="site-section-hint">
+                Auto-synced from {ARTIST.handle} · Click any release to watch above
+              </span>
+            </div>
+            {releases.length > 6 && (
+              <button
+                type="button"
+                className="site-toggle-btn"
+                onClick={() => setShowAllVideos((v) => !v)}
+              >
+                {showAllVideos ? 'Show Latest 6' : `View All Videos (${releases.length})`}
+              </button>
+            )}
           </div>
 
           <div className="site-reel">
-            {releases.map((item) => {
+            {visibleVideos.map((item) => {
               const active = activeTrack.id === item.id;
               return (
                 <button
@@ -288,11 +350,92 @@ export default function App() {
           </div>
         </section>
 
-        {/* Notable Collaborations */}
+        {/* Section 2: Gallery (Simple Pics & Captions) */}
+        <section id="gallery" className="site-section">
+          <div className="site-section-head">
+            <div>
+              <h2 className="site-section-title">Gallery</h2>
+              <span className="site-section-hint">Moments on stage &amp; behind the mic</span>
+            </div>
+          </div>
+
+          <div className="site-gallery-grid">
+            {GALLERY.map((item) => (
+              <figure key={item.id} className="site-gallery-figure">
+                <img src={item.src} alt={item.caption} loading="lazy" />
+                <figcaption className="site-gallery-caption">{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 3: Audio Lounge Recording Studio */}
+        <section id="studio" className="site-section">
+          <div className="site-studio-card">
+            <div className="site-studio-header">
+              <img src={STUDIO.logo} alt={STUDIO.name} className="site-studio-logo" />
+              <div>
+                <div className="site-eyebrow" style={{ marginBottom: 6 }}>
+                  Recording Studio · {STUDIO.address}
+                </div>
+                <h2 className="site-section-title" style={{ fontSize: 32, marginBottom: 8 }}>
+                  {STUDIO.name}
+                </h2>
+                <p className="site-bio-copy" style={{ fontSize: 14.5, marginBottom: 8 }}>
+                  {STUDIO.writeUp}
+                </p>
+                <p className="site-bio-copy" style={{ fontSize: 13.5, color: '#b7aa96', marginBottom: 14 }}>
+                  {STUDIO.details}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                  <a
+                    href={STUDIO.youtubeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="site-social-pill"
+                  >
+                    <PlatformIcon id="youtube" />
+                    <span>Audio Lounge Studio YouTube</span>
+                    <span style={{ color: '#9e8f7a', fontSize: 11.5 }}>{STUDIO.channelHandle} ↗</span>
+                  </a>
+                  <a
+                    href={`mailto:${ARTIST.contact.email}?subject=Audio%20Lounge%20Studio%20Booking`}
+                    className="site-social-pill"
+                  >
+                    <span>Studio Bookings: {ARTIST.contact.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="site-studio-grid">
+              {STUDIO.photos.map((shot, idx) => (
+                <button
+                  key={shot.id}
+                  type="button"
+                  className="site-studio-shot"
+                  onClick={() => setLightbox({ items: STUDIO.photos, index: idx })}
+                >
+                  <img src={shot.src} alt={shot.title} loading="lazy" />
+                  <div className="site-studio-shot-cap">
+                    <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>{shot.title}</div>
+                    <div style={{ fontSize: 12, color: '#a99b87' }}>{shot.caption}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Notable Collaborations */}
         <section id="collaborations" className="site-section">
           <div className="site-section-head">
-            <h2 className="site-section-title">Notable Collaborations &amp; Classics</h2>
-            <span className="site-section-hint">Match Point Faith · D-Musics · Manorama Music</span>
+            <div>
+              <h2 className="site-section-title">Notable Collaborations &amp; Classics</h2>
+              <span className="site-section-hint">
+                Match Point Faith · D-Musics · Manorama Music · Ursalem Creations
+              </span>
+            </div>
           </div>
 
           <div className="site-collab-strip">
@@ -321,8 +464,8 @@ export default function App() {
 
       <footer className="site-footer">
         <div>
-          <strong style={{ color: '#f4efe6' }}>{ARTIST.name}</strong> · {ARTIST.tagline} ·{' '}
-          {ARTIST.location}
+          <strong style={{ color: '#f4efe6' }}>{ARTIST.name}</strong> · {STUDIO.shortName},{' '}
+          {STUDIO.address}
         </div>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
           {allSocials.map((p) => (
@@ -338,6 +481,67 @@ export default function App() {
           ))}
         </div>
       </footer>
+
+      {lightbox && (
+        <div
+          className="site-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.items[lightbox.index].title}
+          onClick={() => setLightbox(null)}
+        >
+          <div className="site-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightbox.items[lightbox.index].src}
+              alt={lightbox.items[lightbox.index].title}
+              className="site-lightbox-img"
+            />
+            <div className="site-lightbox-bar">
+              <div>
+                <div style={{ fontSize: 15, fontWeight: 600 }}>
+                  {lightbox.items[lightbox.index].title}
+                </div>
+                <div style={{ fontSize: 13, color: '#bfb3a0', marginTop: 3 }}>
+                  {lightbox.items[lightbox.index].caption}
+                </div>
+              </div>
+              <div className="site-lightbox-actions">
+                <button
+                  type="button"
+                  className="site-lightbox-btn"
+                  onClick={() =>
+                    setLightbox((prev) => ({
+                      ...prev,
+                      index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                    }))
+                  }
+                >
+                  ← Prev
+                </button>
+                <button
+                  type="button"
+                  className="site-lightbox-btn"
+                  onClick={() =>
+                    setLightbox((prev) => ({
+                      ...prev,
+                      index: (prev.index + 1) % prev.items.length,
+                    }))
+                  }
+                >
+                  Next →
+                </button>
+                <button
+                  type="button"
+                  className="site-lightbox-btn"
+                  onClick={() => setLightbox(null)}
+                >
+                  Close ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

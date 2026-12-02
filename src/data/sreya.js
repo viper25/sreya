@@ -6,32 +6,113 @@ export const ARTIST = {
   channelUrl: 'https://www.youtube.com/@SreyaAnnaOfficial',
   subscribeUrl: 'https://www.youtube.com/@SreyaAnnaOfficial?sub_confirmation=1',
   location: 'Kottayam, Kerala, India',
-  tagline: 'Malayalam Christian Devotional & Playback Singer',
-  bio: 'Rooted in Kottayam, Kerala, Sreya Anna Joseph is a young devotional and playback singer known for her clear, resonant voice across Malayalam Christian hymns, liturgical chants, seasonal church songs, and film playback.',
+  tagline: 'Devotional & Playback Singer · Musician',
+  bio: 'Rooted in Kottayam, Kerala, Sreya Anna Joseph is a young devotional and playback singer known for her clear, resonant voice across Malayalam Christian hymns, liturgical chants, seasonal church songs, live stage concerts, and film playback.',
   extendedBio:
-    'Since launching her official YouTube channel in September 2017, Sreya has published over 190 musical releases—spanning traditional Syriac and Malankara liturgical hymns, Parumala and Christmas originals, Onam melodies, and heartfelt cover renditions recorded closely with Audio Lounge Meenadom. Beyond her official channel, her collaborations with Match Point Faith and D-Musics have reached millions of listeners worldwide, alongside Malayalam cinema playback credits beginning in 2022.',
+    'Since launching her official YouTube channel in September 2017, Sreya has built a vibrant listener community across Facebook (74.2K+ followers), Instagram (24K+ followers), and YouTube, releasing over 190 musical works spanning traditional Malankara liturgical hymns, Parumala and Christmas originals, Onam melodies, and acoustic covers. Alongside studio sessions at Audio Lounge Meenadom and collaborations with composer Joseph Pallattu, Match Point Faith, and D-Musics, she performs live concerts in India and abroad (including Muscat) and offers in-person vocal classes in Kottayam.',
   avatar: '/images/sreya-avatar.jpg',
+  featurePhoto: '/images/sreya-feature.jpg',
+  contact: {
+    email: 'sreyaannaofficial@gmail.com',
+    phone: '+91 97441 16555',
+    phoneDisplay: '+91 97441 16555',
+    services: 'Concerts, Studio Recordings & In-Person Vocal Classes (Kottayam)',
+  },
   stats: [
-    { label: 'Official Subscribers', value: '22.3K+' },
-    { label: 'Channel Views', value: '3.87M+' },
-    { label: 'Official Videos', value: '190+' },
-    { label: 'Top Feature Views', value: '1.87M+' },
+    { label: 'Facebook Followers', value: '74.2K+' },
+    { label: 'Instagram Followers', value: '24K+' },
+    { label: 'YouTube Subscribers', value: '22.3K+' },
+    { label: 'Official Channel Views', value: '3.87M+' },
   ],
   platforms: [
+    { id: 'facebook', name: 'Facebook', handle: '@Sreyapallattu · 74.2K', url: 'https://www.facebook.com/Sreyapallattu' },
+    { id: 'instagram', name: 'Instagram', handle: '@sreya_anna_joseph · 24K', url: 'https://www.instagram.com/sreya_anna_joseph' },
     { id: 'youtube', name: 'YouTube', handle: '@SreyaAnnaOfficial', url: 'https://www.youtube.com/@SreyaAnnaOfficial' },
     { id: 'ytmusic', name: 'YouTube Music', handle: 'Official Artist', url: 'https://music.youtube.com/channel/UCYWAfx2pZQyG6i6wBo7KnBw' },
     { id: 'spotify', name: 'Spotify', handle: 'Stream Discography', url: 'https://open.spotify.com/search/Sreya%20Anna%20Joseph' },
     { id: 'apple', name: 'Apple Music', handle: 'Catalog & Albums', url: 'https://music.apple.com/search?term=Sreya%20Anna%20Joseph' },
     { id: 'jiosaavn', name: 'JioSaavn', handle: 'Devotional Tracks', url: 'https://www.jiosaavn.com/search/song/Sreya%20Anna%20Joseph' },
   ],
-  // Add Instagram or Facebook URLs here if you'd like them shown alongside her streaming socials.
+  // Add any additional social links here if desired.
   extraSocials: [],
   highlights: [
-    'Frequent vocal collaborator with Audio Lounge, Meenadom (Kottayam) alongside orchestrators Abin John and Ajin Pulladan',
-    'Sister-duet harmonies with Sravya Anna Joseph on festive and liturgical releases',
-    'Credited Malayalam playback vocalist (2022–2026) on MalayalaSangeetham.Info',
+    'Live stage performer in Kerala and abroad (including Muscat programs alongside Sumesh Ayiroor & Shyam Thiruvalla)',
+    'Frequent studio vocalist with Joseph Pallattu, Audio Lounge Meenadom, and sister Sravya Anna Joseph',
+    'Credited Malayalam playback vocalist (2022–2026) on MalayalaSangeetham.Info · Offers in-person vocal classes',
   ],
 };
+
+export const STUDIO = {
+  name: 'Audio Lounge Recording Studio',
+  shortName: 'Audio Lounge',
+  address: 'Pallattu House, Meenadom, Kottayam Sub-District, 686516, Kerala, India',
+  logo: '/images/audio-lounge-logo.jpg',
+  youtubeUrl: 'https://www.youtube.com/@audioloungestudio6709',
+  channelHandle: '@audioloungestudio6709',
+  writeUp:
+    'Housed at Pallattu House in Meenadom, Kottayam (686516), Audio Lounge is Sreya’s creative recording sanctuary—a dedicated acoustic studio producing Malayalam Christian devotional albums, Malankara liturgical hymns, seasonal carols, and intimate cover sessions.',
+  details:
+    'Working closely with resident orchestrator Abin John, Ajin Pulladan, Febin John, and Denny Meenadom, Audio Lounge serves both Sreya’s own releases and regional vocalists, choirs, and lyricists across Kerala.',
+  photos: [
+    {
+      id: 'studio-booth-duet',
+      src: '/images/studio/studio-kaval.jpg',
+      title: 'Vocal Booth — Kaval Malakhamare Session',
+      caption: 'Sreya Anna Joseph and Aishwarya Anil Ranni at the condenser microphone in front of the Audio Lounge Recording Studio wall.',
+    },
+    {
+      id: 'studio-acoustic',
+      src: '/images/studio/studio-mizhiyoram.jpg',
+      title: 'Acoustic Tracking — Mizhiyoram',
+      caption: 'Live vocal and acoustic guitar session inside Audio Lounge, Meenadom.',
+    },
+    {
+      id: 'studio-take',
+      src: '/images/studio/studio-take.jpg',
+      title: 'Studio Vocal Take',
+      caption: 'Behind-the-scenes vocal rehearsal inside the acoustic-paneled booth at Audio Lounge.',
+    },
+    {
+      id: 'studio-lounge',
+      src: '/images/studio/studio-anubhoothi.jpg',
+      title: 'Session Lounge — Anubhoothi Pookkum',
+      caption: 'Sreya and Aishwarya Anil Ranni during an Audio Lounge session.',
+    },
+  ],
+};
+
+export const GALLERY = [
+  {
+    id: 'gal-manase',
+    src: '/images/gallery/gal-manase.jpg',
+    caption: 'On set during the outdoor visual shoot for "Manase"',
+  },
+  {
+    id: 'gal-eesho',
+    src: '/images/gallery/gal-eesho.jpg',
+    caption: 'Vocal tracking session at the condenser mic ("Eesho Naadha")',
+  },
+  {
+    id: 'gal-jehovah',
+    src: '/images/gallery/gal-jehovah.jpg',
+    caption: 'Studio worship session with Sam Thomas ("Jehovah Jireh")',
+  },
+  {
+    id: 'gal-dhanyavad',
+    src: '/images/gallery/gal-dhanyavad.jpg',
+    caption: 'Candid portrait from the "Dhanyavad" music video shoot',
+  },
+  {
+    id: 'gal-sisters',
+    src: '/images/gallery/gal-sisters.jpg',
+    caption: 'Sisters Sreya Anna Joseph & Sravya Anna Joseph in the studio',
+  },
+  {
+    id: 'gal-abhimujh',
+    src: '/images/gallery/gal-abhimujh.jpg',
+    caption: 'Behind the mic at Audio Lounge ("Abhi Mujh Mein Kahin")',
+  },
+];
 
 export const RELEASES = [
   {
@@ -343,6 +424,24 @@ export const COLLABORATIONS = [
     views: 18450,
     category: 'Duet',
     note: 'Morning devotional featuring sisters Sreya & Sravya Anna Joseph.',
+  },
+  {
+    id: 'ucKk9468qTY',
+    title: 'Swargarajye Simhasanameri',
+    partner: 'Immanuel Creations',
+    viewsLabel: '73.9K+ views',
+    views: 73900,
+    category: 'Rasa Ganam',
+    note: 'Traditional Malayalam liturgical hymn shared with her Facebook community.',
+  },
+  {
+    id: '01bSKCydMOo',
+    title: 'Rajadhi Raajan Mahimayode',
+    partner: 'Ursalem Creations',
+    viewsLabel: 'Duet w/ Abhijith Kollam',
+    views: 15000,
+    category: 'Traditional',
+    note: 'Traditional Christian devotional duet with Abhijith Kollam.',
   },
 ];
 
