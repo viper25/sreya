@@ -6,5 +6,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [
+    { "pattern": "sreyajoseph.com", "custom_domain": true },
+    { "pattern": "www.sreyajoseph.com", "custom_domain": true }
+  ]
 }
