@@ -79,40 +79,210 @@ export const STUDIO = {
       caption: 'Sreya and Aishwarya Anil Ranni during an Audio Lounge session.',
     },
   ],
+  // ---------------------------------------------------------------------------
+  // EDITABLE PLACEHOLDERS FOR AUDIO LOUNGE STUDIO
+  // Replace `[Placeholder: ...]` values below with real studio info when ready.
+  // ---------------------------------------------------------------------------
+  hoursPlaceholder: '[Placeholder: Studio Hours — e.g., Mon–Sat, 9:30 AM – 7:00 PM · By prior appointment]',
+  services: [
+    {
+      id: 'svc-vocal',
+      isPlaceholder: true,
+      name: 'Vocal Tracking & Dubbing',
+      price: '[Placeholder: ₹ ___ / hour]',
+      detail: '[Placeholder: Treated vocal booth, condenser mic chain, guided pitch & expression takes]',
+    },
+    {
+      id: 'svc-mix',
+      isPlaceholder: true,
+      name: 'Mixing & Mastering',
+      price: '[Placeholder: ₹ ___ / track]',
+      detail: '[Placeholder: Balance, vocal tuning, stereo mastering for YouTube, Spotify & church releases]',
+    },
+    {
+      id: 'svc-choir',
+      isPlaceholder: true,
+      name: 'Choir & Ensemble Sessions',
+      price: '[Placeholder: ₹ ___ / session]',
+      detail: '[Placeholder: Multi-voice liturgical hymns, Christmas carols, and parish choir recordings]',
+    },
+    {
+      id: 'svc-arrange',
+      isPlaceholder: true,
+      name: 'Orchestration & Backing Tracks',
+      price: '[Placeholder: Custom quote]',
+      detail: '[Placeholder: Acoustic/orchestral arrangement, karaoke tracks, and devotional album production]',
+    },
+  ],
+  gear: [
+    {
+      id: 'gear-mic',
+      isPlaceholder: true,
+      category: 'Microphones',
+      spec: '[Placeholder: e.g., Large-diaphragm condenser + acoustic instrument mics]',
+    },
+    {
+      id: 'gear-pre',
+      isPlaceholder: true,
+      category: 'Preamp & Interface',
+      spec: '[Placeholder: e.g., Audio interface, preamps, and headphone cue mix]',
+    },
+    {
+      id: 'gear-daw',
+      isPlaceholder: true,
+      category: 'DAW & Monitoring',
+      spec: '[Placeholder: e.g., Logic Pro / Cubase, studio monitors, acoustic treatment]',
+    },
+    {
+      id: 'gear-inst',
+      isPlaceholder: true,
+      category: 'In-House Instruments',
+      spec: '[Placeholder: e.g., Acoustic guitar, keyboard/MIDI, percussion/flute tracking]',
+    },
+  ],
+  team: [
+    { name: 'Abin John', role: 'Orchestration & Arrangement' },
+    { name: 'Ajin Pulladan', role: 'Orchestration & Production' },
+    { name: 'Febin John', role: 'Mix & Master Engineer' },
+    { name: 'Denny Meenadom', role: 'Studio Collaborator' },
+    { name: '[Placeholder: Add Role / Engineer]', role: '[Placeholder: Add bio or credits]', isPlaceholder: true },
+  ],
+  extraPhotoSlots: [
+    {
+      id: 'ph-studio-console',
+      isPlaceholder: true,
+      title: '[Placeholder: Control Room / Console Shot]',
+      caption: 'Add a wide photo of the mixing desk, monitors, and acoustic room.',
+    },
+    {
+      id: 'ph-studio-gear',
+      isPlaceholder: true,
+      title: '[Placeholder: Vocal Mic & Instruments Close-up]',
+      caption: 'Add a detail photo of microphones, guitars, or keyboard setup.',
+    },
+  ],
 };
 
 export const GALLERY = [
   {
     id: 'gal-manase',
     src: '/images/gallery/gal-manase.jpg',
+    category: 'Outdoor',
+    title: 'On set — "Manase"',
     caption: 'On set during the outdoor visual shoot for "Manase"',
   },
   {
     id: 'gal-eesho',
     src: '/images/gallery/gal-eesho.jpg',
+    category: 'Studio',
+    title: 'Vocal tracking — "Eesho Naadha"',
     caption: 'Vocal tracking session at the condenser mic ("Eesho Naadha")',
   },
   {
     id: 'gal-jehovah',
     src: '/images/gallery/gal-jehovah.jpg',
+    category: 'Worship',
+    title: 'Worship session — "Jehovah Jireh"',
     caption: 'Studio worship session with Sam Thomas ("Jehovah Jireh")',
   },
   {
     id: 'gal-dhanyavad',
     src: '/images/gallery/gal-dhanyavad.jpg',
+    category: 'Portraits',
+    title: 'Candid portrait — "Dhanyavad"',
     caption: 'Candid portrait from the "Dhanyavad" music video shoot',
   },
   {
     id: 'gal-sisters',
     src: '/images/gallery/gal-sisters.jpg',
+    category: 'Studio',
+    title: 'Sreya & Sravya in the studio',
     caption: 'Sisters Sreya Anna Joseph & Sravya Anna Joseph in the studio',
   },
   {
     id: 'gal-abhimujh',
     src: '/images/gallery/gal-abhimujh.jpg',
+    category: 'Studio',
+    title: 'Behind the mic — Audio Lounge',
     caption: 'Behind the mic at Audio Lounge ("Abhi Mujh Mein Kahin")',
   },
 ];
+
+// ---------------------------------------------------------------------------
+// EDITABLE PORTFOLIO PLACEHOLDERS (Photos, Upcoming Events, Vocal Classes, Press)
+// Replace or remove entries as you gather photos, dates, and quotes.
+// ---------------------------------------------------------------------------
+export const PHOTO_PLACEHOLDERS = [
+  {
+    id: 'ph-photo-stage',
+    isPlaceholder: true,
+    category: 'Live Stage',
+    title: '[Placeholder: Live Concert / Parish Stage Photo]',
+    caption: 'Add a high-res photo from a live stage concert (e.g., Kerala or Muscat program).',
+  },
+  {
+    id: 'ph-photo-portrait',
+    isPlaceholder: true,
+    category: 'Portraits',
+    title: '[Placeholder: Press / Promo Headshot]',
+    caption: 'Add a clean portrait for concert posters, press kits, and thumbnails.',
+  },
+  {
+    id: 'ph-photo-award',
+    isPlaceholder: true,
+    category: 'Milestones',
+    title: '[Placeholder: Choir / Award / Behind-the-Scenes]',
+    caption: 'Add a photo with collaborators, choir ensemble, or stage recognition.',
+  },
+];
+
+export const PORTFOLIO_PLACEHOLDERS = {
+  upcomingRelease: {
+    isPlaceholder: true,
+    title: '[Placeholder: Next YouTube Premiere / Upcoming Single]',
+    releaseDate: '[Placeholder: Release Date — e.g., Month 2026]',
+    note: '[Placeholder: Short teaser description, lyricist/composer credit, and pre-save or notification link]',
+  },
+  upcomingEvents: [
+    {
+      id: 'evt-1',
+      isPlaceholder: true,
+      date: '[Date TBD]',
+      title: '[Placeholder: Next Live Concert / Parish Feast Program]',
+      venue: '[Placeholder: Venue, City / Church Name]',
+    },
+    {
+      id: 'evt-2',
+      isPlaceholder: true,
+      date: '[Date TBD]',
+      title: '[Placeholder: Christmas / Seasonal Choir Appearance]',
+      venue: '[Placeholder: Location / Livestream Link]',
+    },
+  ],
+  vocalClasses: {
+    isPlaceholder: true,
+    heading: 'In-Person Vocal Classes · Kottayam',
+    schedule: '[Placeholder: Batch days & timings — e.g., Saturdays & Sundays]',
+    focus: '[Placeholder: Light music, Malayalam devotional phrasing, breath control & mic technique]',
+    format: '[Placeholder: Age groups, 1-on-1 vs small group, in-person in Kottayam / online option]',
+  },
+  pressAndAwards: [
+    {
+      id: 'prs-1',
+      isPlaceholder: true,
+      label: 'Press / Collaborator Quote',
+      quote: '[Placeholder: Add a short endorsement from a music director, parish, or concert organizer]',
+      attribution: '[Placeholder: Name, Title / Organization]',
+    },
+    {
+      id: 'prs-2',
+      isPlaceholder: true,
+      label: 'Award / Career Milestone',
+      quote: '[Placeholder: Add competition honors, Kalathilakam / playback credit highlights, or milestone]',
+      attribution: '[Placeholder: Year & Event]',
+    },
+  ],
+};
 
 export const RELEASES = [
   {
