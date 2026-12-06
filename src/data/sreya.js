@@ -55,6 +55,54 @@ export const STUDIO = {
     'Working closely with resident orchestrator Abin John, Ajin Pulladan, Febin John, and Denny Meenadom, Audio Lounge serves both Sreya’s own releases and regional vocalists, choirs, and lyricists across Kerala.',
   photos: [
     {
+      id: 'studio-night-entrance',
+      src: '/images/studio/studio-night-entrance.jpg',
+      title: 'Evening Entrance & Carved Guitar Door',
+      caption: 'Illuminated slatted veranda opening to the carved wood entrance door at Audio Lounge, Meenadom.',
+    },
+    {
+      id: 'studio-booth-emblem',
+      src: '/images/studio/studio-booth-emblem.jpg',
+      title: 'Vocal Booth & Audio Lounge Emblem',
+      caption: 'Studio condenser microphone and pop shield framed in front of the Audio Lounge Recording Studio wall.',
+    },
+    {
+      id: 'studio-exterior',
+      src: '/images/studio/studio-exterior.jpg',
+      title: 'Studio Exterior & Vertical Garden',
+      caption: 'Tiled roof porch, dark slatted facade, and greenery outside Audio Lounge at Pallattu House.',
+    },
+    {
+      id: 'studio-mic-closeup',
+      src: '/images/studio/studio-mic-closeup.jpg',
+      title: 'Condenser Microphone Setup',
+      caption: 'Shock-mounted large-diaphragm condenser microphone and acoustic pop filter inside the vocal booth.',
+    },
+    {
+      id: 'studio-wall-emblem',
+      src: '/images/studio/studio-wall-emblem.jpg',
+      title: 'Acoustic Wall & Wooden Crest',
+      caption: 'Handcrafted wooden Audio Lounge Recording Studio crest mounted on fabric acoustic paneling.',
+    },
+    {
+      id: 'studio-porch-steps',
+      src: '/images/studio/studio-porch-steps.jpg',
+      title: 'Entrance Steps & Covered Porch',
+      caption: 'Wood-tiled steps leading through the garden walkway to the Audio Lounge entrance.',
+    },
+    {
+      id: 'studio-courtyard',
+      src: '/images/studio/studio-courtyard.jpg',
+      title: 'Garden Courtyard Approach',
+      caption: 'Lush green lawn and outdoor path beside the studio building in Meenadom, Kottayam.',
+    },
+    {
+      id: 'studio-guests-wall',
+      src: '/images/studio/studio-guests-wall.jpg',
+      title: 'At the Audio Lounge Wall',
+      caption: 'Session collaborators standing at the Audio Lounge Recording Studio acoustic wall.',
+    },
+    {
       id: 'studio-booth-duet',
       src: '/images/studio/studio-kaval.jpg',
       title: 'Vocal Booth — Kaval Malakhamare Session',
@@ -153,12 +201,6 @@ export const STUDIO = {
       isPlaceholder: true,
       title: '[Placeholder: Control Room / Console Shot]',
       caption: 'Add a wide photo of the mixing desk, monitors, and acoustic room.',
-    },
-    {
-      id: 'ph-studio-gear',
-      isPlaceholder: true,
-      title: '[Placeholder: Vocal Mic & Instruments Close-up]',
-      caption: 'Add a detail photo of microphones, guitars, or keyboard setup.',
     },
   ],
 };
